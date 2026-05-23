@@ -924,6 +924,7 @@
             gap: 10px;
             margin-top: 2px;
         }
+
         .sold-to-btn {
             flex: 1;
             display: flex;
@@ -942,25 +943,29 @@
             transition: all 0.2s;
             user-select: none;
         }
+
         .sold-to-btn.active-shop {
             border-color: var(--accent);
             background: var(--accent-glow);
             color: var(--accent);
         }
+
         .sold-to-btn.active-company {
             border-color: var(--amber);
             background: var(--amber-dim);
             color: var(--amber);
         }
+
         .tag-shop {
             background: var(--accent-glow);
             color: var(--accent);
-            border: 1px solid rgba(0,198,255,0.25);
+            border: 1px solid rgba(0, 198, 255, 0.25);
         }
+
         .tag-company {
             background: var(--amber-dim);
             color: var(--amber);
-            border: 1px solid rgba(255,179,71,0.25);
+            border: 1px solid rgba(255, 179, 71, 0.25);
         }
 
         /* ── LOGIN OVERLAY ── */
@@ -1208,6 +1213,7 @@
                                 <option value="Prata Aqua 750ml (19.5g)">Prata Aqua 750ml (19.5g)</option>
                                 <option value="Prata Aqua 400ml">Prata Aqua 400ml</option>
                                 <option value="Prata Aqua 200ml">Prata Aqua 200ml</option>
+                                <option value="PRATA SAVOUR - 1L">PRATA SAVOUR - 1L</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -1520,6 +1526,7 @@
                                 <option value="Prata Aqua 750ml (19.5g)">Prata Aqua 750ml (19.5g)</option>
                                 <option value="Prata Aqua 400ml">Prata Aqua 400ml</option>
                                 <option value="Prata Aqua 200ml">Prata Aqua 200ml</option>
+                                <option value="PRATA SAVOUR - 1L">PRATA SAVOUR - 1L</option>
                             </select>
                         </div>
                         <div class="form-group" id="stockOpeningGroup">
@@ -1594,7 +1601,8 @@
             <!-- ═══ PAGE: SHOP REPORT ═══ -->
             <div class="page" id="page-shopreport">
                 <div class="page-header">
-                    <div class="page-title"><i class="fas fa-store" style="color:var(--accent);margin-right:8px;"></i>Shop Report</div>
+                    <div class="page-title"><i class="fas fa-store"
+                            style="color:var(--accent);margin-right:8px;"></i>Shop Report</div>
                     <div class="page-sub">Sales entries marked as "Shop" — filtered &amp; exportable</div>
                 </div>
                 <div class="filter-row">
@@ -1606,20 +1614,27 @@
                         <label>TO DATE</label>
                         <input type="date" id="shopReportTo">
                     </div>
-                    <button class="btn btn-primary" onclick="renderShopReport()"><i class="fas fa-filter"></i> Filter</button>
-                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('shop')"><i class="fas fa-refresh"></i> All</button>
-                    <button class="btn btn-success" onclick="exportSaleReportExcel('shop')"><i class="fas fa-file-excel"></i> Export Excel</button>
+                    <button class="btn btn-primary" onclick="renderShopReport()"><i class="fas fa-filter"></i>
+                        Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('shop')"><i class="fas fa-refresh"></i>
+                        All</button>
+                    <button class="btn btn-success" onclick="exportSaleReportExcel('shop')"><i
+                            class="fas fa-file-excel"></i> Export Excel</button>
                 </div>
-                <div id="shopReportStats" class="stats-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
+                <div id="shopReportStats" class="stats-row"
+                    style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
                 <div id="shopReportContent">
-                    <div class="empty"><i class="fas fa-store"></i><p>Loading...</p></div>
+                    <div class="empty"><i class="fas fa-store"></i>
+                        <p>Loading...</p>
+                    </div>
                 </div>
             </div>
 
             <!-- ═══ PAGE: COMPANY REPORT ═══ -->
             <div class="page" id="page-companyreport">
                 <div class="page-header">
-                    <div class="page-title"><i class="fas fa-building" style="color:var(--amber);margin-right:8px;"></i>Company Report</div>
+                    <div class="page-title"><i class="fas fa-building"
+                            style="color:var(--amber);margin-right:8px;"></i>Company Report</div>
                     <div class="page-sub">Sales entries marked as "Company" — filtered &amp; exportable</div>
                 </div>
                 <div class="filter-row">
@@ -1631,13 +1646,19 @@
                         <label>TO DATE</label>
                         <input type="date" id="companyReportTo">
                     </div>
-                    <button class="btn btn-primary" onclick="renderCompanyReport()"><i class="fas fa-filter"></i> Filter</button>
-                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('company')"><i class="fas fa-refresh"></i> All</button>
-                    <button class="btn btn-success" onclick="exportSaleReportExcel('company')"><i class="fas fa-file-excel"></i> Export Excel</button>
+                    <button class="btn btn-primary" onclick="renderCompanyReport()"><i class="fas fa-filter"></i>
+                        Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('company')"><i
+                            class="fas fa-refresh"></i> All</button>
+                    <button class="btn btn-success" onclick="exportSaleReportExcel('company')"><i
+                            class="fas fa-file-excel"></i> Export Excel</button>
                 </div>
-                <div id="companyReportStats" class="stats-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
+                <div id="companyReportStats" class="stats-row"
+                    style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
                 <div id="companyReportContent">
-                    <div class="empty"><i class="fas fa-building"></i><p>Loading...</p></div>
+                    <div class="empty"><i class="fas fa-building"></i>
+                        <p>Loading...</p>
+                    </div>
                 </div>
             </div>
 
@@ -1663,6 +1684,7 @@
                         <option value="Prata Aqua 750ml (19.5g)">Prata Aqua 750ml (19.5g)</option>
                         <option value="Prata Aqua 400ml">Prata Aqua 400ml</option>
                         <option value="Prata Aqua 200ml">Prata Aqua 200ml</option>
+                        <option value="PRATA SAVOUR - 1L">PRATA SAVOUR - 1L</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -1773,7 +1795,7 @@
         const PRODUCTS = [
             'John Martin 200ml', 'John Martin 500ml', 'John Martin 1L',
             'Prata Aqua 750ml (26.5g)', 'Prata Aqua 750ml (19.5g)',
-            'Prata Aqua 400ml', 'Prata Aqua 200ml'
+            'Prata Aqua 400ml', 'Prata Aqua 200ml', 'PRATA SAVOUR - 1L'
         ];
 
         // ═══════════════════════════════════════════════════════════
@@ -2521,11 +2543,11 @@
         // ── Shop / Company Report Render ───────────────────────────
         function _renderSaleReport(type) {
             const fromId = type === 'shop' ? 'shopReportFrom' : 'companyReportFrom';
-            const toId   = type === 'shop' ? 'shopReportTo'   : 'companyReportTo';
+            const toId = type === 'shop' ? 'shopReportTo' : 'companyReportTo';
             const contId = type === 'shop' ? 'shopReportContent' : 'companyReportContent';
-            const statsId= type === 'shop' ? 'shopReportStats' : 'companyReportStats';
+            const statsId = type === 'shop' ? 'shopReportStats' : 'companyReportStats';
             const from = document.getElementById(fromId).value;
-            const to   = document.getElementById(toId).value;
+            const to = document.getElementById(toId).value;
             const icon = type === 'shop' ? 'fa-store' : 'fa-building';
             const colorAccent = type === 'shop' ? 'var(--accent)' : 'var(--amber)';
             const tagClass = type === 'shop' ? 'tag-shop' : 'tag-company';
@@ -2535,14 +2557,14 @@
                 const st = e.soldTo || 'shop';
                 if (st !== type) return false;
                 if (from && e.date < from) return false;
-                if (to   && e.date > to)   return false;
+                if (to && e.date > to) return false;
                 return true;
             });
 
             // Stats
             const totalEntries = entries.length;
-            const totalCases   = entries.reduce((s,e) => s + e.qty, 0);
-            const totalAmount  = entries.reduce((s,e) => s + e.amount, 0);
+            const totalCases = entries.reduce((s, e) => s + e.qty, 0);
+            const totalAmount = entries.reduce((s, e) => s + e.amount, 0);
             const statsEl = document.getElementById(statsId);
             statsEl.innerHTML = `
                 <div class="stat-chip"><div class="label">TOTAL ENTRIES</div><div class="value accent">${totalEntries}</div></div>
@@ -2561,15 +2583,15 @@
                 if (!byDate[e.date]) byDate[e.date] = [];
                 byDate[e.date].push(e);
             });
-            const dates = Object.keys(byDate).sort((a,b) => b.localeCompare(a));
+            const dates = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
 
             cont.innerHTML = dates.map(date => {
                 const dayEntries = byDate[date];
-                const dayCases  = dayEntries.reduce((s,e) => s + e.qty, 0);
-                const dayAmt    = dayEntries.reduce((s,e) => s + e.amount, 0);
+                const dayCases = dayEntries.reduce((s, e) => s + e.qty, 0);
+                const dayAmt = dayEntries.reduce((s, e) => s + e.amount, 0);
                 const rows = dayEntries.map(e => `
                     <tr>
-                        <td>${e.product}${e.edited ? ' <span class="tag tag-amber" style="font-size:9px;padding:2px 5px;">Edited</span>':''}  </td>
+                        <td>${e.product}${e.edited ? ' <span class="tag tag-amber" style="font-size:9px;padding:2px 5px;">Edited</span>' : ''}  </td>
                         <td class="num"><span class="tag tag-blue">${e.qty}</span></td>
                         <td class="num">₹${fmt(e.rate)}</td>
                         <td class="num" style="color:var(--green);font-weight:600">₹${fmt(e.amount)}</td>
@@ -2588,17 +2610,17 @@
             }).join('');
         }
 
-        function renderShopReport()    { _renderSaleReport('shop'); }
+        function renderShopReport() { _renderSaleReport('shop'); }
         function renderCompanyReport() { _renderSaleReport('company'); }
 
         function clearSaleReportFilter(type) {
             if (type === 'shop') {
                 document.getElementById('shopReportFrom').value = '';
-                document.getElementById('shopReportTo').value   = '';
+                document.getElementById('shopReportTo').value = '';
                 renderShopReport();
             } else {
                 document.getElementById('companyReportFrom').value = '';
-                document.getElementById('companyReportTo').value   = '';
+                document.getElementById('companyReportTo').value = '';
                 renderCompanyReport();
             }
         }
@@ -2606,15 +2628,15 @@
         // ── Export Shop / Company Report to Excel ──────────────────
         function exportSaleReportExcel(type) {
             const fromId = type === 'shop' ? 'shopReportFrom' : 'companyReportFrom';
-            const toId   = type === 'shop' ? 'shopReportTo'   : 'companyReportTo';
+            const toId = type === 'shop' ? 'shopReportTo' : 'companyReportTo';
             const from = document.getElementById(fromId).value;
-            const to   = document.getElementById(toId).value;
+            const to = document.getElementById(toId).value;
 
             const entries = allEntries.filter(e => {
                 const st = e.soldTo || 'shop';
                 if (st !== type) return false;
                 if (from && e.date < from) return false;
-                if (to   && e.date > to)   return false;
+                if (to && e.date > to) return false;
                 return true;
             });
 
@@ -2641,19 +2663,19 @@
                 if (!byDate[e.date]) byDate[e.date] = [];
                 byDate[e.date].push(e);
             });
-            Object.keys(byDate).sort((a,b) => b.localeCompare(a)).forEach(date => {
+            Object.keys(byDate).sort((a, b) => b.localeCompare(a)).forEach(date => {
                 const byProduct = {};
                 byDate[date].forEach(e => {
                     if (!byProduct[e.product]) byProduct[e.product] = { qty: 0, amount: 0 };
-                    byProduct[e.product].qty    += e.qty;
+                    byProduct[e.product].qty += e.qty;
                     byProduct[e.product].amount += e.amount;
                 });
                 const row = [date];
-                PRODUCTS.forEach(p => row.push(byProduct[p]?.qty    || '-'));
+                PRODUCTS.forEach(p => row.push(byProduct[p]?.qty || '-'));
                 PRODUCTS.forEach(p => row.push(byProduct[p]?.amount ? parseFloat(byProduct[p].amount.toFixed(2)) : '-'));
-                PRODUCTS.forEach(p => row.push(byProduct[p]?.qty    ? parseFloat((byProduct[p].amount / byProduct[p].qty).toFixed(2)) : '-'));
-                const dayCases = Object.values(byProduct).reduce((s,v) => s + v.qty, 0);
-                const dayAmt   = Object.values(byProduct).reduce((s,v) => s + v.amount, 0);
+                PRODUCTS.forEach(p => row.push(byProduct[p]?.qty ? parseFloat((byProduct[p].amount / byProduct[p].qty).toFixed(2)) : '-'));
+                const dayCases = Object.values(byProduct).reduce((s, v) => s + v.qty, 0);
+                const dayAmt = Object.values(byProduct).reduce((s, v) => s + v.amount, 0);
                 row.push(dayCases); row.push(parseFloat(dayAmt.toFixed(2)));
                 pivotData.push(row);
             });
@@ -2668,11 +2690,11 @@
 
             // Sheet 2: Raw line-by-line
             const rawData = [['Date', 'Product', 'Cases', 'Rate (₹)', 'Amount (₹)', 'SOLD FROM']];
-            entries.sort((a,b) => b.date.localeCompare(a.date)).forEach(e =>
+            entries.sort((a, b) => b.date.localeCompare(a.date)).forEach(e =>
                 rawData.push([e.date, e.product, e.qty, e.rate, e.amount, e.soldTo || 'shop'])
             );
             const ws2 = XLSX.utils.aoa_to_sheet(rawData);
-            ws2['!cols'] = [{wch:14},{wch:32},{wch:10},{wch:12},{wch:14},{wch:10}];
+            ws2['!cols'] = [{ wch: 14 }, { wch: 32 }, { wch: 10 }, { wch: 12 }, { wch: 14 }, { wch: 10 }];
             XLSX.utils.book_append_sheet(wb, ws2, 'Raw Data');
 
             const dateStr = new Date().toISOString().split('T')[0];
