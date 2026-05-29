@@ -1240,6 +1240,10 @@
                             </div>
                             <input type="hidden" id="entrySoldTo" value="shop">
                         </div>
+                        <div class="form-group full">
+                            <label>REMARK (Optional)</label>
+                            <input type="text" id="entryRemark" placeholder="e.g. Bulk discount or special instructions">
+                        </div>
                     </div>
                     <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
                         <button class="btn btn-primary" id="saveBtn" onclick="saveEntry()">
@@ -1711,6 +1715,10 @@
                     </div>
                     <input type="hidden" id="editSoldTo" value="shop">
                 </div>
+                <div class="form-group full">
+                    <label>REMARK (Optional)</label>
+                    <input type="text" id="editRemark" placeholder="e.g. Reason for editing this entry">
+                </div>
             </div>
             <div class="modal-actions">
                 <button class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
@@ -1930,13 +1938,14 @@
             const rate = parseFloat(document.getElementById('entryRate').value);
             const amount = qty * rate;
             const soldTo = document.getElementById('entrySoldTo').value || 'shop';
+            const remark = document.getElementById('entryRemark').value.trim();
 
             if (!date || !product || !qty || !rate) return showToast('Please fill all fields', 'error');
 
             const btn = document.getElementById('saveBtn');
             btn.disabled = true;
 
-            const entry = { date, product, qty, rate, amount, soldTo, createdAt: new Date().toISOString() };
+            const entry = { date, product, qty, rate, amount, soldTo, remark, createdAt: new Date().toISOString() };
 
             try {
                 if (db && fs) {
@@ -2008,9 +2017,10 @@
             const rate = parseFloat(document.getElementById('editRate').value);
             const amount = qty * rate;
             const soldTo = document.getElementById('editSoldTo').value || 'shop';
+            const remark = document.getElementById('editRemark').value.trim();
             if (!date || !product || !qty || !rate) return showToast('Fill all fields', 'error');
 
-            const updates = { date, product, qty, rate, amount, soldTo, edited: true, editedAt: new Date().toISOString() };
+            const updates = { date, product, qty, rate, amount, soldTo, remark, edited: true, editedAt: new Date().toISOString() };
             try {
                 if (db && fs) await fs.updateDoc(fs.doc(db, 'sales', editingId), updates);
                 allEntries = allEntries.map(e => e.id === editingId ? { ...e, ...updates } : e);
@@ -2103,9 +2113,10 @@
                 const stTag = st === 'company'
                     ? '<span class="tag tag-company" style="font-size:10px;"><i class="fas fa-building"></i> Company</span>'
                     : '<span class="tag tag-shop" style="font-size:10px;"><i class="fas fa-store"></i> Shop</span>';
+                const remarkHtml = e.remark ? `<br><small style="color:var(--text3); font-style:italic;">Note: ${e.remark}</small>` : '';
                 return `
     <tr>
-      <td>${shortProduct(e.product)}${e.edited ? ' <span class="tag tag-amber" style="font-size:9px;padding:2px 5px;vertical-align:middle;">Edited</span>' : ''}</td>
+      <td>${shortProduct(e.product)}${e.edited ? ' <span class="tag tag-amber" style="font-size:9px;padding:2px 5px;vertical-align:middle;">Edited</span>' : ''}${remarkHtml}</td>
       <td class="num"><span class="tag tag-blue">${e.qty}</span></td>
       <td class="num">₹${fmt(e.rate)}</td>
       <td class="num" style="color:var(--green);font-weight:600">₹${fmt(e.amount)}</td>
@@ -2518,6 +2529,7 @@
             document.getElementById('editQty').value = e.qty;
             document.getElementById('editRate').value = e.rate;
             document.getElementById('editAmount').value = '₹ ' + fmt(e.amount);
+            document.getElementById('editRemark').value = e.remark || '';
             setEditSoldTo(e.soldTo || 'shop');
             document.getElementById('editModal').classList.remove('hidden');
         }
@@ -2589,13 +2601,17 @@
                 const dayEntries = byDate[date];
                 const dayCases = dayEntries.reduce((s, e) => s + e.qty, 0);
                 const dayAmt = dayEntries.reduce((s, e) => s + e.amount, 0);
-                const rows = dayEntries.map(e => `
+                const rows = dayEntries.map(e => {
+                    const remarkHtml = e.remark ? `<br><small style="color:var(--text3); font-style:italic;">Note: ${e.remark}</small>` : '';
+                    return `
                     <tr>
-                        <td>${e.product}${e.edited ? ' <span class="tag tag-amber" style="font-size:9px;padding:2px 5px;">Edited</span>' : ''}  </td>
+                        <td>${e.product}${e.edited ? ' <span class="tag tag-amber" style="font-size:9px;padding:2px 5px;vertical-align:middle;">Edited</span>' : ''}${remarkHtml}</td>
                         <td class="num"><span class="tag tag-blue">${e.qty}</span></td>
                         <td class="num">₹${fmt(e.rate)}</td>
                         <td class="num" style="color:var(--green);font-weight:600">₹${fmt(e.amount)}</td>
-                    </tr>`).join('');
+                        <td style="text-align:right; width:50px;"><button class="btn btn-ghost btn-sm" onclick="openEdit('${e.id}')" title="Edit Entry"><i class="fas fa-pen"></i></button></td>
+                    </tr>`;
+                }).join('');
                 return `
                     <div class="date-group-header">
                         <span><i class="fas fa-calendar-day"></i> ${formatDate(date)}</span>
@@ -2603,7 +2619,7 @@
                     </div>
                     <div class="table-wrap" style="margin-bottom:8px;">
                         <table>
-                            <thead><tr><th>Product</th><th class="num">Cases</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+                            <thead><tr><th>Product</th><th class="num">Cases</th><th class="num">Rate</th><th class="num">Amount</th><th style="width:50px;"></th></tr></thead>
                             <tbody>${rows}</tbody>
                         </table>
                     </div>`;
@@ -2689,12 +2705,12 @@
             XLSX.utils.book_append_sheet(wb, ws1, (type === 'shop' ? 'Shop' : 'Company') + ' Pivot');
 
             // Sheet 2: Raw line-by-line
-            const rawData = [['Date', 'Product', 'Cases', 'Rate (₹)', 'Amount (₹)', 'SOLD FROM']];
+            const rawData = [['Date', 'Product', 'Cases', 'Rate (₹)', 'Amount (₹)', 'SOLD FROM', 'Remark']];
             entries.sort((a, b) => b.date.localeCompare(a.date)).forEach(e =>
-                rawData.push([e.date, e.product, e.qty, e.rate, e.amount, e.soldTo || 'shop'])
+                rawData.push([e.date, e.product, e.qty, e.rate, e.amount, e.soldTo || 'shop', e.remark || ''])
             );
             const ws2 = XLSX.utils.aoa_to_sheet(rawData);
-            ws2['!cols'] = [{ wch: 14 }, { wch: 32 }, { wch: 10 }, { wch: 12 }, { wch: 14 }, { wch: 10 }];
+            ws2['!cols'] = [{ wch: 14 }, { wch: 32 }, { wch: 10 }, { wch: 12 }, { wch: 14 }, { wch: 10 }, { wch: 25 }];
             XLSX.utils.book_append_sheet(wb, ws2, 'Raw Data');
 
             const dateStr = new Date().toISOString().split('T')[0];
@@ -2867,6 +2883,7 @@
             document.getElementById('entryQty').value = '';
             document.getElementById('entryRate').value = '';
             document.getElementById('entryAmount').value = '';
+            document.getElementById('entryRemark').value = '';
             setSoldTo('shop');
         }
 
@@ -3043,9 +3060,9 @@
 
             // Sheet 2: Raw Line-by-Line (Just in case they still need pure raw data)
             const entriesData = [
-                ['Date', 'Product', 'Cases Sold', 'Rate (₹)', 'Amount (₹)'],
+                ['Date', 'Product', 'Cases Sold', 'Rate (₹)', 'Amount (₹)', 'Remark'],
                 ...allEntries.sort((a, b) => b.date.localeCompare(a.date)).map(e =>
-                    [e.date, e.product, e.qty, e.rate, e.amount]
+                    [e.date, e.product, e.qty, e.rate, e.amount, e.remark || '']
                 )
             ];
             const wsRaw = XLSX.utils.aoa_to_sheet(entriesData);
