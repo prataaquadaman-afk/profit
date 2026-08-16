@@ -956,6 +956,18 @@
             color: var(--amber);
         }
 
+        .sold-to-btn.active-vapi {
+            border-color: #a78bfa;
+            background: rgba(167, 139, 250, 0.18);
+            color: #a78bfa;
+        }
+
+        .sold-to-btn.active-other {
+            border-color: #f472b6;
+            background: rgba(244, 114, 182, 0.18);
+            color: #f472b6;
+        }
+
         .tag-shop {
             background: var(--accent-glow);
             color: var(--accent);
@@ -966,6 +978,120 @@
             background: var(--amber-dim);
             color: var(--amber);
             border: 1px solid rgba(255, 179, 71, 0.25);
+        }
+
+        .tag-vapi {
+            background: rgba(167, 139, 250, 0.18);
+            color: #a78bfa;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+        }
+
+        .tag-other {
+            background: rgba(244, 114, 182, 0.18);
+            color: #f472b6;
+            border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+
+        /* ── LIGHT MODE STYLES ── */
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface2: #f8fafc;
+            --surface3: #e2e8f0;
+            --border: #cbd5e1;
+            --border2: #94a3b8;
+            --accent: #0284c7;
+            --accent2: #2563eb;
+            --accent-glow: rgba(2, 132, 199, 0.12);
+            --green: #10b981;
+            --green-dim: rgba(16, 185, 129, 0.12);
+            --red: #ef4444;
+            --red-dim: rgba(239, 68, 68, 0.12);
+            --amber: #d97706;
+            --amber-dim: rgba(217, 119, 6, 0.12);
+            --text: #0f172a;
+            --text2: #334155;
+            --text3: #64748b;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] body::before {
+            background: radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, transparent 70%);
+        }
+
+        [data-theme="light"] .topbar {
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid var(--border);
+        }
+
+        [data-theme="light"] input,
+        [data-theme="light"] select {
+            background: #ffffff;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        [data-theme="light"] table th {
+            background: #f1f5f9;
+            color: var(--text2);
+        }
+
+        [data-theme="light"] table tr:hover {
+            background: #f8fafc;
+        }
+
+        [data-theme="light"] .date-group-header {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        [data-theme="light"] .modal-content,
+        [data-theme="light"] .card {
+            background: #ffffff;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="light"] .sidebar {
+            background: #ffffff;
+            border-right: 1px solid var(--border);
+        }
+
+        [data-theme="light"] .nav-btn {
+            color: var(--text2);
+        }
+
+        [data-theme="light"] .nav-btn:hover {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        [data-theme="light"] .nav-btn.active {
+            background: var(--accent-glow);
+            color: var(--accent);
+        }
+
+        [data-theme="light"] .sold-to-btn.active-vapi {
+            border-color: #7c3aed;
+            background: rgba(124, 58, 237, 0.12);
+            color: #7c3aed;
+        }
+
+        [data-theme="light"] .sold-to-btn.active-other {
+            border-color: #db2777;
+            background: rgba(219, 39, 119, 0.12);
+            color: #db2777;
+        }
+
+        [data-theme="light"] .tag-vapi {
+            background: rgba(124, 58, 237, 0.12);
+            color: #7c3aed;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+        }
+
+        [data-theme="light"] .tag-other {
+            background: rgba(219, 39, 119, 0.12);
+            color: #db2777;
+            border: 1px solid rgba(219, 39, 119, 0.25);
         }
 
         /* ── LOGIN OVERLAY ── */
@@ -1113,9 +1239,14 @@
     <div class="topbar">
         <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
         <div class="topbar-logo">PRATA AQUA <span>Profit Tracker</span></div>
-        <button class="btn btn-ghost btn-sm" id="adminToggle" onclick="toggleAdmin()">
-            <i class="fas fa-shield-halved"></i> <span id="adminBtnText">Admin</span>
-        </button>
+        <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-ghost btn-sm" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                <i class="fas fa-sun" id="themeIcon"></i> <span id="themeBtnText">Light</span>
+            </button>
+            <button class="btn btn-ghost btn-sm" id="adminToggle" onclick="toggleAdmin()">
+                <i class="fas fa-shield-halved"></i> <span id="adminBtnText">Admin</span>
+            </button>
+        </div>
     </div>
 
     <!-- SIDEBAR OVERLAY -->
@@ -1154,6 +1285,12 @@
             </button>
             <button class="nav-btn" onclick="showPage('companyreport')" data-page="companyreport">
                 <i class="fas fa-building"></i> Company Report
+            </button>
+            <button class="nav-btn" onclick="showPage('vapireport')" data-page="vapireport">
+                <i class="fas fa-industry"></i> VAPI Report
+            </button>
+            <button class="nav-btn" onclick="showPage('otherreport')" data-page="otherreport">
+                <i class="fas fa-cubes"></i> Other Report
             </button>
 
             <div class="nav-section-label" style="margin-top:12px">Settings</div>
@@ -1214,6 +1351,7 @@
                                 <option value="Prata Aqua 400ml">Prata Aqua 400ml</option>
                                 <option value="Prata Aqua 200ml">Prata Aqua 200ml</option>
                                 <option value="PRATA SAVOUR - 1L">PRATA SAVOUR - 1L</option>
+                                <option value="PRATA ESSENTIALS - 1L">PRATA ESSENTIALS - 1L</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -1236,6 +1374,12 @@
                                 </div>
                                 <div class="sold-to-btn" id="soldToCompanyBtn" onclick="setSoldTo('company')">
                                     <i class="fas fa-building"></i> Company
+                                </div>
+                                <div class="sold-to-btn" id="soldToVapiBtn" onclick="setSoldTo('vapi')">
+                                    <i class="fas fa-industry"></i> VAPI
+                                </div>
+                                <div class="sold-to-btn" id="soldToOtherBtn" onclick="setSoldTo('other')">
+                                    <i class="fas fa-cubes"></i> Other
                                 </div>
                             </div>
                             <input type="hidden" id="entrySoldTo" value="shop">
@@ -1531,6 +1675,7 @@
                                 <option value="Prata Aqua 400ml">Prata Aqua 400ml</option>
                                 <option value="Prata Aqua 200ml">Prata Aqua 200ml</option>
                                 <option value="PRATA SAVOUR - 1L">PRATA SAVOUR - 1L</option>
+                                <option value="PRATA ESSENTIALS - 1L">PRATA ESSENTIALS - 1L</option>
                             </select>
                         </div>
                         <div class="form-group" id="stockOpeningGroup">
@@ -1666,6 +1811,70 @@
                 </div>
             </div>
 
+            <!-- ═══ PAGE: VAPI REPORT ═══ -->
+            <div class="page" id="page-vapireport">
+                <div class="page-header">
+                    <div class="page-title"><i class="fas fa-industry"
+                            style="color:#a78bfa;margin-right:8px;"></i>VAPI Report</div>
+                    <div class="page-sub">Sales entries marked as "VAPI" — filtered &amp; exportable</div>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label>FROM DATE</label>
+                        <input type="date" id="vapiReportFrom">
+                    </div>
+                    <div class="form-group">
+                        <label>TO DATE</label>
+                        <input type="date" id="vapiReportTo">
+                    </div>
+                    <button class="btn btn-primary" onclick="renderVapiReport()"><i class="fas fa-filter"></i>
+                        Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('vapi')"><i
+                            class="fas fa-refresh"></i> All</button>
+                    <button class="btn btn-success" onclick="exportSaleReportExcel('vapi')"><i
+                            class="fas fa-file-excel"></i> Export Excel</button>
+                </div>
+                <div id="vapiReportStats" class="stats-row"
+                    style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
+                <div id="vapiReportContent">
+                    <div class="empty"><i class="fas fa-industry"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: OTHER REPORT ═══ -->
+            <div class="page" id="page-otherreport">
+                <div class="page-header">
+                    <div class="page-title"><i class="fas fa-cubes"
+                            style="color:#f472b6;margin-right:8px;"></i>Other Report</div>
+                    <div class="page-sub">Sales entries marked as "Other" — filtered &amp; exportable</div>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label>FROM DATE</label>
+                        <input type="date" id="otherReportFrom">
+                    </div>
+                    <div class="form-group">
+                        <label>TO DATE</label>
+                        <input type="date" id="otherReportTo">
+                    </div>
+                    <button class="btn btn-primary" onclick="renderOtherReport()"><i class="fas fa-filter"></i>
+                        Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('other')"><i
+                            class="fas fa-refresh"></i> All</button>
+                    <button class="btn btn-success" onclick="exportSaleReportExcel('other')"><i
+                            class="fas fa-file-excel"></i> Export Excel</button>
+                </div>
+                <div id="otherReportStats" class="stats-row"
+                    style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
+                <div id="otherReportContent">
+                    <div class="empty"><i class="fas fa-cubes"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
         </div><!-- /main -->
     </div><!-- /app -->
 
@@ -1689,6 +1898,7 @@
                         <option value="Prata Aqua 400ml">Prata Aqua 400ml</option>
                         <option value="Prata Aqua 200ml">Prata Aqua 200ml</option>
                         <option value="PRATA SAVOUR - 1L">PRATA SAVOUR - 1L</option>
+                        <option value="PRATA ESSENTIALS - 1L">PRATA ESSENTIALS - 1L</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -1711,6 +1921,12 @@
                         </div>
                         <div class="sold-to-btn" id="editSoldToCompanyBtn" onclick="setEditSoldTo('company')">
                             <i class="fas fa-building"></i> Company
+                        </div>
+                        <div class="sold-to-btn" id="editSoldToVapiBtn" onclick="setEditSoldTo('vapi')">
+                            <i class="fas fa-industry"></i> VAPI
+                        </div>
+                        <div class="sold-to-btn" id="editSoldToOtherBtn" onclick="setEditSoldTo('other')">
+                            <i class="fas fa-cubes"></i> Other
                         </div>
                     </div>
                     <input type="hidden" id="editSoldTo" value="shop">
@@ -1803,7 +2019,8 @@
         const PRODUCTS = [
             'John Martin 200ml', 'John Martin 500ml', 'John Martin 1L',
             'Prata Aqua 750ml (26.5g)', 'Prata Aqua 750ml (19.5g)',
-            'Prata Aqua 400ml', 'Prata Aqua 200ml', 'PRATA SAVOUR - 1L'
+            'Prata Aqua 400ml', 'Prata Aqua 200ml', 'PRATA SAVOUR - 1L',
+            'PRATA ESSENTIALS - 1L'
         ];
 
         // ═══════════════════════════════════════════════════════════
@@ -1814,6 +2031,38 @@
         let costPricesByDate = {};
         let isAdmin = false;
         let editingId = null;
+
+        // ═══════════════════════════════════════════════════════════
+        // THEME MANAGEMENT (DARK / LIGHT MODE)
+        // ═══════════════════════════════════════════════════════════
+        function initTheme() {
+            const savedTheme = localStorage.getItem('prata_theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeUI(savedTheme);
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            const nextTheme = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            localStorage.setItem('prata_theme', nextTheme);
+            updateThemeUI(nextTheme);
+            showToast(`Switched to ${nextTheme === 'dark' ? 'Dark' : 'Light'} Mode`, 'info');
+        }
+
+        function updateThemeUI(theme) {
+            const btnText = document.getElementById('themeBtnText');
+            const icon = document.getElementById('themeIcon');
+            if (theme === 'light') {
+                if (btnText) btnText.textContent = 'Dark';
+                if (icon) icon.className = 'fas fa-moon';
+            } else {
+                if (btnText) btnText.textContent = 'Light';
+                if (icon) icon.className = 'fas fa-sun';
+            }
+        }
+
+        initTheme();
 
         // ═══════════════════════════════════════════════════════════
         // INIT
@@ -1897,7 +2146,23 @@
             // Yesterday
             const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
             const yesterday = yDate.toISOString().split('T')[0];
-            document.getElementById('entryDate').value = today;
+
+            // Sticky Date & Sold To Memory Save
+            const savedDate = localStorage.getItem('prata_last_entry_date');
+            const entryDateEl = document.getElementById('entryDate');
+            if (entryDateEl) {
+                entryDateEl.value = savedDate || today;
+                if (!entryDateEl.dataset.listenerAttached) {
+                    entryDateEl.addEventListener('change', function () {
+                        if (this.value) localStorage.setItem('prata_last_entry_date', this.value);
+                    });
+                    entryDateEl.dataset.listenerAttached = 'true';
+                }
+            }
+
+            const savedSoldTo = localStorage.getItem('prata_last_sold_to');
+            setSoldTo(savedSoldTo || 'shop');
+
             ['daily', 'analysis', 'profit'].forEach(p => {
                 const f = document.getElementById(p + 'From');
                 const t = document.getElementById(p + 'To');
@@ -2100,6 +2365,19 @@
             document.getElementById('statSales').textContent = '₹' + fmt(sales);
         }
 
+        function getSoldToTag(soldTo) {
+            const st = soldTo || 'shop';
+            if (st === 'company') {
+                return '<span class="tag tag-company" style="font-size:10px;"><i class="fas fa-building"></i> Company</span>';
+            } else if (st === 'vapi') {
+                return '<span class="tag tag-vapi" style="font-size:10px;"><i class="fas fa-industry"></i> VAPI</span>';
+            } else if (st === 'other') {
+                return '<span class="tag tag-other" style="font-size:10px;"><i class="fas fa-cubes"></i> Other</span>';
+            } else {
+                return '<span class="tag tag-shop" style="font-size:10px;"><i class="fas fa-store"></i> Shop</span>';
+            }
+        }
+
         function renderTodayEntries() {
             const today = new Date().toISOString().split('T')[0];
             const todayData = allEntries.filter(e => e.date === today);
@@ -2109,10 +2387,7 @@
                 return;
             }
             tbody.innerHTML = todayData.map(e => {
-                const st = e.soldTo || 'shop';
-                const stTag = st === 'company'
-                    ? '<span class="tag tag-company" style="font-size:10px;"><i class="fas fa-building"></i> Company</span>'
-                    : '<span class="tag tag-shop" style="font-size:10px;"><i class="fas fa-store"></i> Shop</span>';
+                const stTag = getSoldToTag(e.soldTo);
                 const remarkHtml = e.remark ? `<br><small style="color:var(--text3); font-style:italic;">Note: ${e.remark}</small>` : '';
                 return `
     <tr>
@@ -2537,32 +2812,51 @@
 
         // ── SOLD FROM Toggle ─────────────────────────────────────────
         function setSoldTo(type) {
-            document.getElementById('entrySoldTo').value = type;
+            const valid = ['shop', 'company', 'vapi', 'other'].includes(type) ? type : 'shop';
+            document.getElementById('entrySoldTo').value = valid;
+            localStorage.setItem('prata_last_sold_to', valid);
+
             const shopBtn = document.getElementById('soldToShopBtn');
             const compBtn = document.getElementById('soldToCompanyBtn');
-            shopBtn.className = 'sold-to-btn' + (type === 'shop' ? ' active-shop' : '');
-            compBtn.className = 'sold-to-btn' + (type === 'company' ? ' active-company' : '');
+            const vapiBtn = document.getElementById('soldToVapiBtn');
+            const otherBtn = document.getElementById('soldToOtherBtn');
+
+            if (shopBtn) shopBtn.className = 'sold-to-btn' + (valid === 'shop' ? ' active-shop' : '');
+            if (compBtn) compBtn.className = 'sold-to-btn' + (valid === 'company' ? ' active-company' : '');
+            if (vapiBtn) vapiBtn.className = 'sold-to-btn' + (valid === 'vapi' ? ' active-vapi' : '');
+            if (otherBtn) otherBtn.className = 'sold-to-btn' + (valid === 'other' ? ' active-other' : '');
         }
 
         function setEditSoldTo(type) {
-            document.getElementById('editSoldTo').value = type;
+            const valid = ['shop', 'company', 'vapi', 'other'].includes(type) ? type : 'shop';
+            document.getElementById('editSoldTo').value = valid;
+
             const shopBtn = document.getElementById('editSoldToShopBtn');
             const compBtn = document.getElementById('editSoldToCompanyBtn');
-            shopBtn.className = 'sold-to-btn' + (type === 'shop' ? ' active-shop' : '');
-            compBtn.className = 'sold-to-btn' + (type === 'company' ? ' active-company' : '');
+            const vapiBtn = document.getElementById('editSoldToVapiBtn');
+            const otherBtn = document.getElementById('editSoldToOtherBtn');
+
+            if (shopBtn) shopBtn.className = 'sold-to-btn' + (valid === 'shop' ? ' active-shop' : '');
+            if (compBtn) compBtn.className = 'sold-to-btn' + (valid === 'company' ? ' active-company' : '');
+            if (vapiBtn) vapiBtn.className = 'sold-to-btn' + (valid === 'vapi' ? ' active-vapi' : '');
+            if (otherBtn) otherBtn.className = 'sold-to-btn' + (valid === 'other' ? ' active-other' : '');
         }
 
-        // ── Shop / Company Report Render ───────────────────────────
+        // ── Sale Reports Render (Shop / Company / VAPI / Other) ────────
         function _renderSaleReport(type) {
-            const fromId = type === 'shop' ? 'shopReportFrom' : 'companyReportFrom';
-            const toId = type === 'shop' ? 'shopReportTo' : 'companyReportTo';
-            const contId = type === 'shop' ? 'shopReportContent' : 'companyReportContent';
-            const statsId = type === 'shop' ? 'shopReportStats' : 'companyReportStats';
-            const from = document.getElementById(fromId).value;
-            const to = document.getElementById(toId).value;
-            const icon = type === 'shop' ? 'fa-store' : 'fa-building';
-            const colorAccent = type === 'shop' ? 'var(--accent)' : 'var(--amber)';
-            const tagClass = type === 'shop' ? 'tag-shop' : 'tag-company';
+            const fromId = type + 'ReportFrom';
+            const toId = type + 'ReportTo';
+            const contId = type + 'ReportContent';
+            const statsId = type + 'ReportStats';
+            const from = document.getElementById(fromId)?.value;
+            const to = document.getElementById(toId)?.value;
+
+            let icon = 'fa-store';
+            let colorAccent = 'var(--accent)';
+            let tagClass = 'tag-shop';
+            if (type === 'company') { icon = 'fa-building'; colorAccent = 'var(--amber)'; tagClass = 'tag-company'; }
+            else if (type === 'vapi') { icon = 'fa-industry'; colorAccent = '#a78bfa'; tagClass = 'tag-vapi'; }
+            else if (type === 'other') { icon = 'fa-cubes'; colorAccent = '#f472b6'; tagClass = 'tag-other'; }
 
             // Filter by soldTo and date range
             const entries = allEntries.filter(e => {
@@ -2578,14 +2872,18 @@
             const totalCases = entries.reduce((s, e) => s + e.qty, 0);
             const totalAmount = entries.reduce((s, e) => s + e.amount, 0);
             const statsEl = document.getElementById(statsId);
-            statsEl.innerHTML = `
-                <div class="stat-chip"><div class="label">TOTAL ENTRIES</div><div class="value accent">${totalEntries}</div></div>
-                <div class="stat-chip"><div class="label">TOTAL CASES</div><div class="value">${totalCases}</div></div>
-                <div class="stat-chip"><div class="label">TOTAL SALES</div><div class="value green">₹${fmt(totalAmount)}</div></div>`;
+            if (statsEl) {
+                statsEl.innerHTML = `
+                    <div class="stat-chip"><div class="label">TOTAL ENTRIES</div><div class="value accent">${totalEntries}</div></div>
+                    <div class="stat-chip"><div class="label">TOTAL CASES</div><div class="value">${totalCases}</div></div>
+                    <div class="stat-chip"><div class="label">TOTAL SALES</div><div class="value green">₹${fmt(totalAmount)}</div></div>`;
+            }
 
             const cont = document.getElementById(contId);
+            if (!cont) return;
             if (!entries.length) {
-                cont.innerHTML = `<div class="empty"><i class="fas ${icon}"></i><p>No ${type} entries found</p></div>`;
+                const labels = { shop: 'Shop', company: 'Company', vapi: 'VAPI', other: 'Other' };
+                cont.innerHTML = `<div class="empty"><i class="fas ${icon}"></i><p>No ${labels[type] || type} entries found</p></div>`;
                 return;
             }
 
@@ -2628,25 +2926,23 @@
 
         function renderShopReport() { _renderSaleReport('shop'); }
         function renderCompanyReport() { _renderSaleReport('company'); }
+        function renderVapiReport() { _renderSaleReport('vapi'); }
+        function renderOtherReport() { _renderSaleReport('other'); }
 
         function clearSaleReportFilter(type) {
-            if (type === 'shop') {
-                document.getElementById('shopReportFrom').value = '';
-                document.getElementById('shopReportTo').value = '';
-                renderShopReport();
-            } else {
-                document.getElementById('companyReportFrom').value = '';
-                document.getElementById('companyReportTo').value = '';
-                renderCompanyReport();
-            }
+            const f = document.getElementById(type + 'ReportFrom');
+            const t = document.getElementById(type + 'ReportTo');
+            if (f) f.value = '';
+            if (t) t.value = '';
+            _renderSaleReport(type);
         }
 
-        // ── Export Shop / Company Report to Excel ──────────────────
+        // ── Export Sale Report to Excel ──────────────────
         function exportSaleReportExcel(type) {
-            const fromId = type === 'shop' ? 'shopReportFrom' : 'companyReportFrom';
-            const toId = type === 'shop' ? 'shopReportTo' : 'companyReportTo';
-            const from = document.getElementById(fromId).value;
-            const to = document.getElementById(toId).value;
+            const fromId = type + 'ReportFrom';
+            const toId = type + 'ReportTo';
+            const from = document.getElementById(fromId)?.value;
+            const to = document.getElementById(toId)?.value;
 
             const entries = allEntries.filter(e => {
                 const st = e.soldTo || 'shop';
@@ -2656,7 +2952,10 @@
                 return true;
             });
 
-            if (!entries.length) return showToast('No ' + type + ' data to export', 'error');
+            const labels = { shop: 'Shop', company: 'Company', vapi: 'VAPI', other: 'Other' };
+            const label = labels[type] || type.toUpperCase();
+
+            if (!entries.length) return showToast('No ' + label + ' data to export', 'error');
 
             const wb = XLSX.utils.book_new();
 
@@ -2702,7 +3001,7 @@
                 const startCol = 1 + block * PRODUCTS.length;
                 ws1['!merges'].push({ s: { r: 0, c: startCol }, e: { r: 0, c: startCol + PRODUCTS.length - 1 } });
             }
-            XLSX.utils.book_append_sheet(wb, ws1, (type === 'shop' ? 'Shop' : 'Company') + ' Pivot');
+            XLSX.utils.book_append_sheet(wb, ws1, label + ' Pivot');
 
             // Sheet 2: Raw line-by-line
             const rawData = [['Date', 'Product', 'Cases', 'Rate (₹)', 'Amount (₹)', 'SOLD FROM', 'Remark']];
@@ -2714,7 +3013,6 @@
             XLSX.utils.book_append_sheet(wb, ws2, 'Raw Data');
 
             const dateStr = new Date().toISOString().split('T')[0];
-            const label = type === 'shop' ? 'Shop' : 'Company';
             const rangeSuffix = (from && to) ? `_${from}_to_${to}` : `_${dateStr}`;
             XLSX.writeFile(wb, `PrataAqua_${label}Report${rangeSuffix}.xlsx`);
             showToast(label + ' Report exported!', 'success');
@@ -2863,7 +3161,7 @@
         function showPage(page) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-btn[data-page]').forEach(b => b.classList.remove('active'));
-            document.getElementById('page-' + page).classList.add('active');
+            document.getElementById('page-' + page)?.classList.add('active');
             document.querySelector('.nav-btn[data-page="' + page + '"]')?.classList.add('active');
             closeSidebar();
             if (page === 'profit') renderProfit();
@@ -2874,17 +3172,17 @@
             if (page === 'rateboard') renderRateBoard();
             if (page === 'shopreport') renderShopReport();
             if (page === 'companyreport') renderCompanyReport();
+            if (page === 'vapireport') renderVapiReport();
+            if (page === 'otherreport') renderOtherReport();
         }
 
         function clearForm() {
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('entryDate').value = today;
             document.getElementById('entryProduct').value = '';
             document.getElementById('entryQty').value = '';
             document.getElementById('entryRate').value = '';
             document.getElementById('entryAmount').value = '';
             document.getElementById('entryRemark').value = '';
-            setSoldTo('shop');
+            // Retain sticky entryDate and entrySoldTo option!
         }
 
         function clearDateFilter(page) {
