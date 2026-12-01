@@ -921,12 +921,14 @@
         /* ── SOLD FROM TOGGLE ── */
         .sold-to-group {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             margin-top: 2px;
         }
 
         .sold-to-btn {
-            flex: 1;
+            flex: 1 1 calc(20% - 10px);
+            min-width: 95px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -968,6 +970,36 @@
             color: #f472b6;
         }
 
+        .sold-to-btn.active-daxesh {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.18);
+            color: #10b981;
+        }
+
+        .sold-to-btn.active-pratap {
+            border-color: #818cf8;
+            background: rgba(129, 140, 248, 0.18);
+            color: #818cf8;
+        }
+
+        .sold-to-btn.active-sushil {
+            border-color: #06b6d4;
+            background: rgba(6, 182, 212, 0.18);
+            color: #06b6d4;
+        }
+
+        .sold-to-btn.active-radhe {
+            border-color: #fb923c;
+            background: rgba(251, 146, 60, 0.18);
+            color: #fb923c;
+        }
+
+        .sold-to-btn.active-kalpesh {
+            border-color: #fb7185;
+            background: rgba(251, 113, 133, 0.18);
+            color: #fb7185;
+        }
+
         .tag-shop {
             background: var(--accent-glow);
             color: var(--accent);
@@ -990,6 +1022,36 @@
             background: rgba(244, 114, 182, 0.18);
             color: #f472b6;
             border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+
+        .tag-daxesh {
+            background: rgba(16, 185, 129, 0.18);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .tag-pratap {
+            background: rgba(129, 140, 248, 0.18);
+            color: #818cf8;
+            border: 1px solid rgba(129, 140, 248, 0.3);
+        }
+
+        .tag-sushil {
+            background: rgba(6, 182, 212, 0.18);
+            color: #06b6d4;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .tag-radhe {
+            background: rgba(251, 146, 60, 0.18);
+            color: #fb923c;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+        }
+
+        .tag-kalpesh {
+            background: rgba(251, 113, 133, 0.18);
+            color: #fb7185;
+            border: 1px solid rgba(251, 113, 133, 0.3);
         }
 
         /* ── LIGHT MODE STYLES ── */
@@ -1082,6 +1144,36 @@
             color: #db2777;
         }
 
+        [data-theme="light"] .sold-to-btn.active-daxesh {
+            border-color: #059669;
+            background: rgba(5, 150, 105, 0.12);
+            color: #059669;
+        }
+
+        [data-theme="light"] .sold-to-btn.active-pratap {
+            border-color: #4f46e5;
+            background: rgba(79, 70, 229, 0.12);
+            color: #4f46e5;
+        }
+
+        [data-theme="light"] .sold-to-btn.active-sushil {
+            border-color: #0891b2;
+            background: rgba(8, 145, 178, 0.12);
+            color: #0891b2;
+        }
+
+        [data-theme="light"] .sold-to-btn.active-radhe {
+            border-color: #ea580c;
+            background: rgba(234, 88, 12, 0.12);
+            color: #ea580c;
+        }
+
+        [data-theme="light"] .sold-to-btn.active-kalpesh {
+            border-color: #e11d48;
+            background: rgba(225, 29, 72, 0.12);
+            color: #e11d48;
+        }
+
         [data-theme="light"] .tag-vapi {
             background: rgba(124, 58, 237, 0.12);
             color: #7c3aed;
@@ -1092,6 +1184,36 @@
             background: rgba(219, 39, 119, 0.12);
             color: #db2777;
             border: 1px solid rgba(219, 39, 119, 0.25);
+        }
+
+        [data-theme="light"] .tag-daxesh {
+            background: rgba(5, 150, 105, 0.12);
+            color: #059669;
+            border: 1px solid rgba(5, 150, 105, 0.25);
+        }
+
+        [data-theme="light"] .tag-pratap {
+            background: rgba(79, 70, 229, 0.12);
+            color: #4f46e5;
+            border: 1px solid rgba(79, 70, 229, 0.25);
+        }
+
+        [data-theme="light"] .tag-sushil {
+            background: rgba(8, 145, 178, 0.12);
+            color: #0891b2;
+            border: 1px solid rgba(8, 145, 178, 0.25);
+        }
+
+        [data-theme="light"] .tag-radhe {
+            background: rgba(234, 88, 12, 0.12);
+            color: #ea580c;
+            border: 1px solid rgba(234, 88, 12, 0.25);
+        }
+
+        [data-theme="light"] .tag-kalpesh {
+            background: rgba(225, 29, 72, 0.12);
+            color: #e11d48;
+            border: 1px solid rgba(225, 29, 72, 0.25);
         }
 
         /* ── LOGIN OVERLAY ── */
@@ -1292,6 +1414,21 @@
             <button class="nav-btn" onclick="showPage('otherreport')" data-page="otherreport">
                 <i class="fas fa-cubes"></i> Other Report
             </button>
+            <button class="nav-btn" onclick="showPage('daxeshreport')" data-page="daxeshreport">
+                <i class="fas fa-user-tie"></i> Daxesh Report
+            </button>
+            <button class="nav-btn" onclick="showPage('pratapreport')" data-page="pratapreport">
+                <i class="fas fa-user-check"></i> Pratap Report
+            </button>
+            <button class="nav-btn" onclick="showPage('sushilreport')" data-page="sushilreport">
+                <i class="fas fa-user-tag"></i> Sushil Report
+            </button>
+            <button class="nav-btn" onclick="showPage('radhereport')" data-page="radhereport">
+                <i class="fas fa-user-shield"></i> Radhe Report
+            </button>
+            <button class="nav-btn" onclick="showPage('kalpeshreport')" data-page="kalpeshreport">
+                <i class="fas fa-user-gear"></i> Kalpesh Report
+            </button>
 
             <div class="nav-section-label" style="margin-top:12px">Settings</div>
             <button class="nav-btn" onclick="requestAccess('costprice')" data-page="costprice">
@@ -1380,6 +1517,21 @@
                                 </div>
                                 <div class="sold-to-btn" id="soldToOtherBtn" onclick="setSoldTo('other')">
                                     <i class="fas fa-cubes"></i> Other
+                                </div>
+                                <div class="sold-to-btn" id="soldToDaxeshBtn" onclick="setSoldTo('daxesh')">
+                                    <i class="fas fa-user-tie"></i> Daxesh
+                                </div>
+                                <div class="sold-to-btn" id="soldToPratapBtn" onclick="setSoldTo('pratap')">
+                                    <i class="fas fa-user-check"></i> Pratap
+                                </div>
+                                <div class="sold-to-btn" id="soldToSushilBtn" onclick="setSoldTo('sushil')">
+                                    <i class="fas fa-user-tag"></i> Sushil
+                                </div>
+                                <div class="sold-to-btn" id="soldToRadheBtn" onclick="setSoldTo('radhe')">
+                                    <i class="fas fa-user-shield"></i> Radhe
+                                </div>
+                                <div class="sold-to-btn" id="soldToKalpeshBtn" onclick="setSoldTo('kalpesh')">
+                                    <i class="fas fa-user-gear"></i> Kalpesh
                                 </div>
                             </div>
                             <input type="hidden" id="entrySoldTo" value="shop">
@@ -1875,6 +2027,166 @@
                 </div>
             </div>
 
+            <!-- ═══ PAGE: DAXESH REPORT ═══ -->
+            <div class="page" id="page-daxeshreport">
+                <div class="page-header">
+                    <div class="page-title"><i class="fas fa-user-tie"
+                            style="color:#10b981;margin-right:8px;"></i>Daxesh Report</div>
+                    <div class="page-sub">Sales entries marked as "Daxesh" — filtered &amp; exportable</div>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label>FROM DATE</label>
+                        <input type="date" id="daxeshReportFrom">
+                    </div>
+                    <div class="form-group">
+                        <label>TO DATE</label>
+                        <input type="date" id="daxeshReportTo">
+                    </div>
+                    <button class="btn btn-primary" onclick="renderDaxeshReport()"><i class="fas fa-filter"></i>
+                        Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('daxesh')"><i
+                            class="fas fa-refresh"></i> All</button>
+                    <button class="btn btn-success" onclick="exportSaleReportExcel('daxesh')"><i
+                            class="fas fa-file-excel"></i> Export Excel</button>
+                </div>
+                <div id="daxeshReportStats" class="stats-row"
+                    style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
+                <div id="daxeshReportContent">
+                    <div class="empty"><i class="fas fa-user-tie"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: PRATAP REPORT ═══ -->
+            <div class="page" id="page-pratapreport">
+                <div class="page-header">
+                    <div class="page-title"><i class="fas fa-user-check"
+                            style="color:#818cf8;margin-right:8px;"></i>Pratap Report</div>
+                    <div class="page-sub">Sales entries marked as "Pratap" — filtered &amp; exportable</div>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label>FROM DATE</label>
+                        <input type="date" id="pratapReportFrom">
+                    </div>
+                    <div class="form-group">
+                        <label>TO DATE</label>
+                        <input type="date" id="pratapReportTo">
+                    </div>
+                    <button class="btn btn-primary" onclick="renderPratapReport()"><i class="fas fa-filter"></i>
+                        Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('pratap')"><i
+                            class="fas fa-refresh"></i> All</button>
+                    <button class="btn btn-success" onclick="exportSaleReportExcel('pratap')"><i
+                            class="fas fa-file-excel"></i> Export Excel</button>
+                </div>
+                <div id="pratapReportStats" class="stats-row"
+                    style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
+                <div id="pratapReportContent">
+                    <div class="empty"><i class="fas fa-user-check"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: SUSHIL REPORT ═══ -->
+            <div class="page" id="page-sushilreport">
+                <div class="page-header">
+                    <div class="page-title"><i class="fas fa-user-tag"
+                            style="color:#06b6d4;margin-right:8px;"></i>Sushil Report</div>
+                    <div class="page-sub">Sales entries marked as "Sushil" — filtered &amp; exportable</div>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label>FROM DATE</label>
+                        <input type="date" id="sushilReportFrom">
+                    </div>
+                    <div class="form-group">
+                        <label>TO DATE</label>
+                        <input type="date" id="sushilReportTo">
+                    </div>
+                    <button class="btn btn-primary" onclick="renderSushilReport()"><i class="fas fa-filter"></i>
+                        Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('sushil')"><i
+                            class="fas fa-refresh"></i> All</button>
+                    <button class="btn btn-success" onclick="exportSaleReportExcel('sushil')"><i
+                            class="fas fa-file-excel"></i> Export Excel</button>
+                </div>
+                <div id="sushilReportStats" class="stats-row"
+                    style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
+                <div id="sushilReportContent">
+                    <div class="empty"><i class="fas fa-user-tag"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: RADHE REPORT ═══ -->
+            <div class="page" id="page-radhereport">
+                <div class="page-header">
+                    <div class="page-title"><i class="fas fa-user-shield"
+                            style="color:#fb923c;margin-right:8px;"></i>Radhe Report</div>
+                    <div class="page-sub">Sales entries marked as "Radhe" — filtered &amp; exportable</div>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label>FROM DATE</label>
+                        <input type="date" id="radheReportFrom">
+                    </div>
+                    <div class="form-group">
+                        <label>TO DATE</label>
+                        <input type="date" id="radheReportTo">
+                    </div>
+                    <button class="btn btn-primary" onclick="renderRadheReport()"><i class="fas fa-filter"></i>
+                        Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('radhe')"><i
+                            class="fas fa-refresh"></i> All</button>
+                    <button class="btn btn-success" onclick="exportSaleReportExcel('radhe')"><i
+                            class="fas fa-file-excel"></i> Export Excel</button>
+                </div>
+                <div id="radheReportStats" class="stats-row"
+                    style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
+                <div id="radheReportContent">
+                    <div class="empty"><i class="fas fa-user-shield"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: KALPESH REPORT ═══ -->
+            <div class="page" id="page-kalpeshreport">
+                <div class="page-header">
+                    <div class="page-title"><i class="fas fa-user-gear"
+                            style="color:#fb7185;margin-right:8px;"></i>Kalpesh Report</div>
+                    <div class="page-sub">Sales entries marked as "Kalpesh" — filtered &amp; exportable</div>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label>FROM DATE</label>
+                        <input type="date" id="kalpeshReportFrom">
+                    </div>
+                    <div class="form-group">
+                        <label>TO DATE</label>
+                        <input type="date" id="kalpeshReportTo">
+                    </div>
+                    <button class="btn btn-primary" onclick="renderKalpeshReport()"><i class="fas fa-filter"></i>
+                        Filter</button>
+                    <button class="btn btn-ghost" onclick="clearSaleReportFilter('kalpesh')"><i
+                            class="fas fa-refresh"></i> All</button>
+                    <button class="btn btn-success" onclick="exportSaleReportExcel('kalpesh')"><i
+                            class="fas fa-file-excel"></i> Export Excel</button>
+                </div>
+                <div id="kalpeshReportStats" class="stats-row"
+                    style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div>
+                <div id="kalpeshReportContent">
+                    <div class="empty"><i class="fas fa-user-gear"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
         </div><!-- /main -->
     </div><!-- /app -->
 
@@ -1927,6 +2239,21 @@
                         </div>
                         <div class="sold-to-btn" id="editSoldToOtherBtn" onclick="setEditSoldTo('other')">
                             <i class="fas fa-cubes"></i> Other
+                        </div>
+                        <div class="sold-to-btn" id="editSoldToDaxeshBtn" onclick="setEditSoldTo('daxesh')">
+                            <i class="fas fa-user-tie"></i> Daxesh
+                        </div>
+                        <div class="sold-to-btn" id="editSoldToPratapBtn" onclick="setEditSoldTo('pratap')">
+                            <i class="fas fa-user-check"></i> Pratap
+                        </div>
+                        <div class="sold-to-btn" id="editSoldToSushilBtn" onclick="setEditSoldTo('sushil')">
+                            <i class="fas fa-user-tag"></i> Sushil
+                        </div>
+                        <div class="sold-to-btn" id="editSoldToRadheBtn" onclick="setEditSoldTo('radhe')">
+                            <i class="fas fa-user-shield"></i> Radhe
+                        </div>
+                        <div class="sold-to-btn" id="editSoldToKalpeshBtn" onclick="setEditSoldTo('kalpesh')">
+                            <i class="fas fa-user-gear"></i> Kalpesh
                         </div>
                     </div>
                     <input type="hidden" id="editSoldTo" value="shop">
@@ -2353,6 +2680,13 @@
             renderCostPrices();
             renderShopReport();
             renderCompanyReport();
+            renderVapiReport();
+            renderOtherReport();
+            renderDaxeshReport();
+            renderPratapReport();
+            renderSushilReport();
+            renderRadheReport();
+            renderKalpeshReport();
         }
 
         function renderTodayStats() {
@@ -2373,6 +2707,16 @@
                 return '<span class="tag tag-vapi" style="font-size:10px;"><i class="fas fa-industry"></i> VAPI</span>';
             } else if (st === 'other') {
                 return '<span class="tag tag-other" style="font-size:10px;"><i class="fas fa-cubes"></i> Other</span>';
+            } else if (st === 'daxesh') {
+                return '<span class="tag tag-daxesh" style="font-size:10px;"><i class="fas fa-user-tie"></i> Daxesh</span>';
+            } else if (st === 'pratap') {
+                return '<span class="tag tag-pratap" style="font-size:10px;"><i class="fas fa-user-check"></i> Pratap</span>';
+            } else if (st === 'sushil') {
+                return '<span class="tag tag-sushil" style="font-size:10px;"><i class="fas fa-user-tag"></i> Sushil</span>';
+            } else if (st === 'radhe') {
+                return '<span class="tag tag-radhe" style="font-size:10px;"><i class="fas fa-user-shield"></i> Radhe</span>';
+            } else if (st === 'kalpesh') {
+                return '<span class="tag tag-kalpesh" style="font-size:10px;"><i class="fas fa-user-gear"></i> Kalpesh</span>';
             } else {
                 return '<span class="tag tag-shop" style="font-size:10px;"><i class="fas fa-store"></i> Shop</span>';
             }
@@ -2811,35 +3155,49 @@
         function closeEditModal() { document.getElementById('editModal').classList.add('hidden'); editingId = null; }
 
         // ── SOLD FROM Toggle ─────────────────────────────────────────
+        const SOLD_FROM_TYPES = ['shop', 'company', 'vapi', 'other', 'daxesh', 'pratap', 'sushil', 'radhe', 'kalpesh'];
+
         function setSoldTo(type) {
-            const valid = ['shop', 'company', 'vapi', 'other'].includes(type) ? type : 'shop';
+            const valid = SOLD_FROM_TYPES.includes(type) ? type : 'shop';
             document.getElementById('entrySoldTo').value = valid;
             localStorage.setItem('prata_last_sold_to', valid);
 
-            const shopBtn = document.getElementById('soldToShopBtn');
-            const compBtn = document.getElementById('soldToCompanyBtn');
-            const vapiBtn = document.getElementById('soldToVapiBtn');
-            const otherBtn = document.getElementById('soldToOtherBtn');
+            const btns = {
+                shop: document.getElementById('soldToShopBtn'),
+                company: document.getElementById('soldToCompanyBtn'),
+                vapi: document.getElementById('soldToVapiBtn'),
+                other: document.getElementById('soldToOtherBtn'),
+                daxesh: document.getElementById('soldToDaxeshBtn'),
+                pratap: document.getElementById('soldToPratapBtn'),
+                sushil: document.getElementById('soldToSushilBtn'),
+                radhe: document.getElementById('soldToRadheBtn'),
+                kalpesh: document.getElementById('soldToKalpeshBtn'),
+            };
 
-            if (shopBtn) shopBtn.className = 'sold-to-btn' + (valid === 'shop' ? ' active-shop' : '');
-            if (compBtn) compBtn.className = 'sold-to-btn' + (valid === 'company' ? ' active-company' : '');
-            if (vapiBtn) vapiBtn.className = 'sold-to-btn' + (valid === 'vapi' ? ' active-vapi' : '');
-            if (otherBtn) otherBtn.className = 'sold-to-btn' + (valid === 'other' ? ' active-other' : '');
+            SOLD_FROM_TYPES.forEach(t => {
+                if (btns[t]) btns[t].className = 'sold-to-btn' + (valid === t ? ' active-' + t : '');
+            });
         }
 
         function setEditSoldTo(type) {
-            const valid = ['shop', 'company', 'vapi', 'other'].includes(type) ? type : 'shop';
+            const valid = SOLD_FROM_TYPES.includes(type) ? type : 'shop';
             document.getElementById('editSoldTo').value = valid;
 
-            const shopBtn = document.getElementById('editSoldToShopBtn');
-            const compBtn = document.getElementById('editSoldToCompanyBtn');
-            const vapiBtn = document.getElementById('editSoldToVapiBtn');
-            const otherBtn = document.getElementById('editSoldToOtherBtn');
+            const btns = {
+                shop: document.getElementById('editSoldToShopBtn'),
+                company: document.getElementById('editSoldToCompanyBtn'),
+                vapi: document.getElementById('editSoldToVapiBtn'),
+                other: document.getElementById('editSoldToOtherBtn'),
+                daxesh: document.getElementById('editSoldToDaxeshBtn'),
+                pratap: document.getElementById('editSoldToPratapBtn'),
+                sushil: document.getElementById('editSoldToSushilBtn'),
+                radhe: document.getElementById('editSoldToRadheBtn'),
+                kalpesh: document.getElementById('editSoldToKalpeshBtn'),
+            };
 
-            if (shopBtn) shopBtn.className = 'sold-to-btn' + (valid === 'shop' ? ' active-shop' : '');
-            if (compBtn) compBtn.className = 'sold-to-btn' + (valid === 'company' ? ' active-company' : '');
-            if (vapiBtn) vapiBtn.className = 'sold-to-btn' + (valid === 'vapi' ? ' active-vapi' : '');
-            if (otherBtn) otherBtn.className = 'sold-to-btn' + (valid === 'other' ? ' active-other' : '');
+            SOLD_FROM_TYPES.forEach(t => {
+                if (btns[t]) btns[t].className = 'sold-to-btn' + (valid === t ? ' active-' + t : '');
+            });
         }
 
         // ── Sale Reports Render (Shop / Company / VAPI / Other) ────────
@@ -2857,6 +3215,11 @@
             if (type === 'company') { icon = 'fa-building'; colorAccent = 'var(--amber)'; tagClass = 'tag-company'; }
             else if (type === 'vapi') { icon = 'fa-industry'; colorAccent = '#a78bfa'; tagClass = 'tag-vapi'; }
             else if (type === 'other') { icon = 'fa-cubes'; colorAccent = '#f472b6'; tagClass = 'tag-other'; }
+            else if (type === 'daxesh') { icon = 'fa-user-tie'; colorAccent = '#10b981'; tagClass = 'tag-daxesh'; }
+            else if (type === 'pratap') { icon = 'fa-user-check'; colorAccent = '#818cf8'; tagClass = 'tag-pratap'; }
+            else if (type === 'sushil') { icon = 'fa-user-tag'; colorAccent = '#06b6d4'; tagClass = 'tag-sushil'; }
+            else if (type === 'radhe') { icon = 'fa-user-shield'; colorAccent = '#fb923c'; tagClass = 'tag-radhe'; }
+            else if (type === 'kalpesh') { icon = 'fa-user-gear'; colorAccent = '#fb7185'; tagClass = 'tag-kalpesh'; }
 
             // Filter by soldTo and date range
             const entries = allEntries.filter(e => {
@@ -2882,7 +3245,10 @@
             const cont = document.getElementById(contId);
             if (!cont) return;
             if (!entries.length) {
-                const labels = { shop: 'Shop', company: 'Company', vapi: 'VAPI', other: 'Other' };
+                const labels = {
+                    shop: 'Shop', company: 'Company', vapi: 'VAPI', other: 'Other',
+                    daxesh: 'Daxesh', pratap: 'Pratap', sushil: 'Sushil', radhe: 'Radhe', kalpesh: 'Kalpesh'
+                };
                 cont.innerHTML = `<div class="empty"><i class="fas ${icon}"></i><p>No ${labels[type] || type} entries found</p></div>`;
                 return;
             }
@@ -2928,6 +3294,11 @@
         function renderCompanyReport() { _renderSaleReport('company'); }
         function renderVapiReport() { _renderSaleReport('vapi'); }
         function renderOtherReport() { _renderSaleReport('other'); }
+        function renderDaxeshReport() { _renderSaleReport('daxesh'); }
+        function renderPratapReport() { _renderSaleReport('pratap'); }
+        function renderSushilReport() { _renderSaleReport('sushil'); }
+        function renderRadheReport() { _renderSaleReport('radhe'); }
+        function renderKalpeshReport() { _renderSaleReport('kalpesh'); }
 
         function clearSaleReportFilter(type) {
             const f = document.getElementById(type + 'ReportFrom');
@@ -2952,7 +3323,10 @@
                 return true;
             });
 
-            const labels = { shop: 'Shop', company: 'Company', vapi: 'VAPI', other: 'Other' };
+            const labels = {
+                shop: 'Shop', company: 'Company', vapi: 'VAPI', other: 'Other',
+                daxesh: 'Daxesh', pratap: 'Pratap', sushil: 'Sushil', radhe: 'Radhe', kalpesh: 'Kalpesh'
+            };
             const label = labels[type] || type.toUpperCase();
 
             if (!entries.length) return showToast('No ' + label + ' data to export', 'error');
@@ -3174,6 +3548,11 @@
             if (page === 'companyreport') renderCompanyReport();
             if (page === 'vapireport') renderVapiReport();
             if (page === 'otherreport') renderOtherReport();
+            if (page === 'daxeshreport') renderDaxeshReport();
+            if (page === 'pratapreport') renderPratapReport();
+            if (page === 'sushilreport') renderSushilReport();
+            if (page === 'radhereport') renderRadheReport();
+            if (page === 'kalpeshreport') renderKalpeshReport();
         }
 
         function clearForm() {
